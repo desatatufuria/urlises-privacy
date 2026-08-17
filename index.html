@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for the URLises Chrome extension, including its bookmark synchronization, data handling, permissions, security, and deletion practices.">
+  <meta name="theme-color" content="#102a43">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://desatatufuria.github.io/urlises-privacy/">
+  <title>Privacy Policy · URLises for Chrome</title>
+  <style>
+    :root {
+      --navy-950: #081a2c;
+      --navy-900: #102a43;
+      --navy-800: #173f5f;
+      --navy-700: #1f567d;
+      --teal-600: #087f8c;
+      --teal-500: #0a96a5;
+      --teal-100: #dff6f7;
+      --lime-400: #9ed94b;
+      --lime-100: #effbdc;
+      --ink: #172b3a;
+      --muted: #526777;
+      --line: #d7e2e8;
+      --surface: #ffffff;
+      --surface-soft: #f5f9fb;
+      --warning: #704b00;
+      --warning-bg: #fff7d6;
+      --shadow: 0 22px 60px rgba(8, 26, 44, 0.12);
+      --radius: 1.25rem;
+      --content: 76rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 1.5rem;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--surface-soft);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--navy-700);
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--teal-600);
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 0.2rem solid var(--lime-400);
+      outline-offset: 0.2rem;
+      border-radius: 0.2rem;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 10;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      color: var(--navy-950);
+      background: var(--lime-400);
+      border-radius: 0.5rem;
+      font-weight: 800;
+      transform: translateY(-180%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(158, 217, 75, 0.25), transparent 24rem),
+        linear-gradient(135deg, var(--navy-950), var(--navy-800) 58%, var(--teal-600));
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -7rem;
+      bottom: -10rem;
+      width: 26rem;
+      height: 26rem;
+      border: 4rem solid rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-inner,
+    .layout,
+    .footer-inner {
+      width: min(calc(100% - 2rem), var(--content));
+      margin-inline: auto;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 0 4.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      color: var(--navy-950);
+      background: var(--lime-400);
+      border-radius: 0.8rem 0.8rem 0.8rem 0.2rem;
+      font-weight: 900;
+      box-shadow: 0 0.5rem 1.5rem rgba(8, 26, 44, 0.28);
+    }
+
+    .eyebrow {
+      margin: 4.5rem 0 0.6rem;
+      color: var(--lime-400);
+      font-size: 0.78rem;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--navy-950);
+      font-weight: 850;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    h1 {
+      max-width: 14ch;
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(2.5rem, 8vw, 5.2rem);
+    }
+
+    .hero-copy {
+      max-width: 48rem;
+      margin: 1.2rem 0 1.5rem;
+      color: #dcecf3;
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+    }
+
+    .updated {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      padding: 0.6rem 0.9rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .updated::before {
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--lime-400);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(13rem, 18rem) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: start;
+      padding: 3rem 0 5rem;
+    }
+
+    .toc {
+      position: sticky;
+      top: 1.5rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 0.8rem 2.5rem rgba(8, 26, 44, 0.07);
+    }
+
+    .toc h2 {
+      margin: 0 0 0.8rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .toc a {
+      display: block;
+      padding: 0.32rem 0.5rem;
+      color: var(--muted);
+      border-left: 0.18rem solid transparent;
+      font-size: 0.91rem;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--navy-900);
+      border-left-color: var(--teal-500);
+    }
+
+    .policy {
+      min-width: 0;
+      padding: clamp(1.3rem, 5vw, 4rem);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .summary {
+      margin: 0 0 3.5rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      background: linear-gradient(135deg, var(--teal-100), #f7fff0);
+      border: 1px solid #b8e4dd;
+      border-left: 0.4rem solid var(--teal-600);
+      border-radius: 1rem;
+    }
+
+    .summary h2 {
+      margin: 0 0 0.7rem;
+      font-size: 1.55rem;
+    }
+
+    .summary p:last-child {
+      margin-bottom: 0;
+    }
+
+    section {
+      margin-block: 3.5rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    section:first-of-type {
+      margin-top: 0;
+    }
+
+    section + section {
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 1.2rem;
+      font-size: clamp(1.6rem, 4vw, 2.15rem);
+    }
+
+    h3 {
+      margin: 2rem 0 0.65rem;
+      font-size: 1.2rem;
+    }
+
+    p,
+    ul,
+    ol {
+      margin-block: 0 1.15rem;
+    }
+
+    li + li {
+      margin-top: 0.42rem;
+    }
+
+    code {
+      padding: 0.12em 0.34em;
+      color: var(--navy-900);
+      background: #edf3f6;
+      border: 1px solid #dbe6eb;
+      border-radius: 0.3rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 0.9em;
+    }
+
+    .callout {
+      margin: 1.5rem 0;
+      padding: 1rem 1.15rem;
+      color: var(--warning);
+      background: var(--warning-bg);
+      border: 1px solid #eed98b;
+      border-radius: 0.8rem;
+    }
+
+    .callout strong {
+      color: #513700;
+    }
+
+    .table-wrap {
+      max-width: 100%;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: var(--navy-950);
+      background: #eef5f7;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .back-to-top {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    footer {
+      color: #cfe0e8;
+      background: var(--navy-950);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 2rem;
+      justify-content: space-between;
+      padding: 2rem 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    footer a {
+      color: #ffffff;
+    }
+
+    @media (max-width: 54rem) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .toc ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 36rem) {
+      .hero-inner,
+      .layout,
+      .footer-inner {
+        width: min(calc(100% - 1.2rem), var(--content));
+      }
+
+      .hero-inner {
+        padding-bottom: 3.2rem;
+      }
+
+      .eyebrow {
+        margin-top: 3.2rem;
+      }
+
+      .toc ol {
+        grid-template-columns: 1fr;
+      }
+
+      .policy {
+        padding: 1.15rem;
+        border-radius: 0.9rem;
+      }
+
+      section,
+      section + section {
+        margin-block: 2.7rem;
+        padding-top: 2.7rem;
+      }
+
+      th,
+      td {
+        padding: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .hero {
+        color: #000000;
+        background: #ffffff;
+      }
+
+      .hero::after,
+      .toc,
+      .back-to-top,
+      .skip-link,
+      footer {
+        display: none;
+      }
+
+      .hero-inner,
+      .layout {
+        width: 100%;
+        padding: 0;
+      }
+
+      .brand,
+      .eyebrow,
+      h1,
+      .hero-copy,
+      .updated {
+        color: #000000;
+      }
+
+      .brand-mark,
+      .updated {
+        border: 1px solid #000000;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .policy {
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to the privacy policy</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <a class="brand" href="#top" aria-label="URLises privacy policy home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span>URLises</span>
+      </a>
+      <p class="eyebrow">URLises for Chrome</p>
+      <h1>Privacy, without the fog.</h1>
+      <p class="hero-copy">A clear account of what the URLises extension processes when it synchronizes selected team workspaces with Chrome bookmarks.</p>
+      <p class="updated">Effective and last updated <time datetime="2026-08-17">August 17, 2026</time></p>
+    </div>
+  </header>
+
+  <main id="main-content" class="layout">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#scope">Scope and responsibilities</a></li>
+        <li><a href="#data">Data processed</a></li>
+        <li><a href="#uses">How data is used</a></li>
+        <li><a href="#network">Network and backend</a></li>
+        <li><a href="#bookmarks">Bookmark scope</a></li>
+        <li><a href="#permissions">Chrome permissions</a></li>
+        <li><a href="#not-used">Practices not used</a></li>
+        <li><a href="#retention">Local retention</a></li>
+        <li><a href="#backend-retention">Backend retention</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#international">International use</a></li>
+        <li><a href="#changes">Policy changes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <article class="policy" aria-label="URLises privacy policy">
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Summary</h2>
+        <p>URLises synchronizes bookmarks and folders between Chrome and team workspaces selected by the user. The extension processes only the account, workspace, bookmark, configuration, credential, and synchronization data needed to provide that function.</p>
+        <p>The extension sends requests only to the URLises backend URL configured by the user. The person or organization operating that server controls server-side processing, retention, access, and security. The current extension does not include advertising, sale of data, third-party analytics, cross-site tracking, content-script injection, or remote executable code.</p>
+        <p>This policy describes the current URLises Chrome extension and this privacy-policy website. It does not replace the privacy terms of an independently operated URLises backend or of GitHub, which hosts this website and the public issue tracker.</p>
+      </aside>
+
+      <section id="scope" aria-labelledby="scope-title">
+        <h2 id="scope-title">1. Scope and responsibilities</h2>
+        <p>URLises is designed to synchronize selected URLises workspaces with a managed bookmark tree in Chrome. The extension maintainers control the extension's client-side behavior. They do not necessarily operate the backend selected by a user.</p>
+        <p>The operator of the configured URLises server controls what happens on that server, including account administration, server logs, storage, backups, retention, deletion, access controls, and the server's own legal or privacy obligations. For a self-hosted deployment, that operator may be the user or the user's organization.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="data" aria-labelledby="data-title">
+        <h2 id="data-title">2. Data the extension processes</h2>
+        <p>Depending on the configured backend, account, and selected workspaces, the extension processes the following data.</p>
+
+        <h3>Account and workspace data</h3>
+        <ul>
+          <li>User identifier, email address, and display name.</li>
+          <li>Organization and workspace identifiers and names.</li>
+          <li>Organization or workspace memberships, access sources, and roles.</li>
+        </ul>
+
+        <h3>Bookmark and folder data</h3>
+        <ul>
+          <li>Bookmark URLs and titles.</li>
+          <li>Folder names.</li>
+          <li>Folder and bookmark hierarchy, parent relationships, positions, and identifiers.</li>
+          <li>This data only for the selected URLises workspaces represented inside the managed URLises bookmark tree.</li>
+        </ul>
+
+        <h3>Configuration and device data</h3>
+        <ul>
+          <li>The user-configured backend URL.</li>
+          <li>A randomly generated client/device identifier used to distinguish the extension installation when communicating with the backend.</li>
+          <li>The device name entered at sign-in (or the default <code>URLises for Chrome</code> label), which is sent to the configured backend.</li>
+          <li>Selected workspace identifiers.</li>
+          <li>Local mappings between Chrome bookmark identifiers and backend bookmark or folder identifiers.</li>
+        </ul>
+
+        <h3>Authentication and local session data</h3>
+        <ul>
+          <li>The user enters an email address and password to sign in. The password is submitted directly to the configured backend for login and is not stored by the extension.</li>
+          <li>The refresh token returned by the backend is stored in <code>chrome.storage.local</code>.</li>
+          <li>The access token is held in the extension service worker at runtime and in <code>chrome.storage.session</code>.</li>
+          <li>A short-lived WebSocket ticket is obtained from the configured backend and used at runtime to open a real-time synchronization connection.</li>
+          <li>Redacted session and profile metadata is stored in <code>chrome.storage.local</code>; the access token is removed from that stored profile record.</li>
+        </ul>
+        <p>Authentication tokens are credentials. They are not anonymous data and should be protected accordingly.</p>
+
+        <h3>Synchronization, recovery, and diagnostic data</h3>
+        <ul>
+          <li>Synchronization cursors, event identifiers, origin client identifiers, timestamps, and last-synchronization times.</li>
+          <li>Workspace and bookmark/backend mappings, selected-workspace projections, operation state, recovery state, health and connection status, and retry information.</li>
+          <li>Local status and diagnostic entries, which may include account or workspace context and synchronization or error details.</li>
+        </ul>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="uses" aria-labelledby="uses-title">
+        <h2 id="uses-title">3. How the data is used</h2>
+        <p>The extension uses this data only to provide and support its current functionality:</p>
+        <ul>
+          <li>authenticate the user and renew or end the extension session;</li>
+          <li>discover organizations, workspaces, memberships, and roles available to the account;</li>
+          <li>create and maintain the selected managed workspace projections in Chrome bookmarks;</li>
+          <li>send local managed-tree changes to the configured backend and apply remote changes in Chrome;</li>
+          <li>receive real-time synchronization events and replay missed events;</li>
+          <li>show connection, workspace, synchronization, and account status; and</li>
+          <li>diagnose failures, bound recovery work, and help the user retry or rebuild a managed workspace when needed.</li>
+        </ul>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="network" aria-labelledby="network-title">
+        <h2 id="network-title">4. Network communications and backend operator</h2>
+        <p>The extension initiates application-data requests only to the backend URL configured by the user. HTTP or HTTPS is used for login, session renewal or termination, workspace discovery, bookmark, folder, and event requests. The corresponding WebSocket connection uses WS or WSS for real-time synchronization. The exact transport security therefore depends on the configured URL.</p>
+        <p class="callout"><strong>Use HTTPS and WSS for every non-local deployment.</strong> Plain HTTP and WS do not provide transport protection against interception or modification. The extension permits them to support local development and does not upgrade or guarantee the security of a configured server.</p>
+        <p>The configured server receives the data required for the requested operations, which can include account and workspace data, bookmark and folder content, client/device identifiers and labels, event identifiers, cursors, timestamps, and authentication credentials or tokens. The server operator determines server-side processing, logging, retention, deletion, access, and security. Users should review that operator's privacy and security terms before signing in or selecting workspaces.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="bookmarks" aria-labelledby="bookmarks-title">
+        <h2 id="bookmarks-title">5. Bookmark access and managed scope</h2>
+        <p>Chrome's bookmarks permission can technically expose the browser's bookmark tree to the extension. The current URLises implementation limits synchronization behavior to its managed scope:</p>
+        <ol>
+          <li>It locates or creates the managed root folder named <code>URLises</code>.</li>
+          <li>It creates projections only for workspaces the user selects, organized beneath that root.</li>
+          <li>It maps and synchronizes folders and bookmarks within those selected managed workspace projections.</li>
+          <li>Bookmark events that cannot be resolved to a selected managed workspace are ignored and are not synchronized to the backend.</li>
+        </ol>
+        <p>Moving a mapped item outside its managed workspace can trigger protective recovery or pause behavior rather than causing unrelated bookmarks to be synchronized.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="permissions" aria-labelledby="permissions-title">
+        <h2 id="permissions-title">6. Chrome permissions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Permission</th>
+                <th scope="col">Why URLises needs it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>bookmarks</code></td>
+                <td>To locate the managed URLises root, read and maintain selected workspace projections, detect changes within them, and apply synchronized folder and bookmark operations.</td>
+              </tr>
+              <tr>
+                <td><code>storage</code></td>
+                <td>To retain settings, the generated client/device identifier, selected workspace state, redacted session metadata, credentials in their designated Chrome storage areas, mappings, cursors, diagnostics, and recovery state.</td>
+              </tr>
+              <tr>
+                <td>Host access for <code>http://*/*</code>, <code>https://*/*</code>, <code>ws://*/*</code>, and <code>wss://*/*</code></td>
+                <td>To let the user connect URLises to a backend at a user-chosen local, self-hosted, or hosted address. The broad host patterns support arbitrary backend locations; they are not used to read visited web pages.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The current extension does not declare content scripts and does not inject code into web pages.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="not-used" aria-labelledby="not-used-title">
+        <h2 id="not-used-title">7. Practices not used by the current extension</h2>
+        <p>The current URLises extension and its maintainers do not:</p>
+        <ul>
+          <li>display or support advertising;</li>
+          <li>sell extension data;</li>
+          <li>integrate third-party analytics or behavioral profiling;</li>
+          <li>perform cross-site tracking;</li>
+          <li>inject content scripts into visited pages; or</li>
+          <li>download or execute remote code.</li>
+        </ul>
+        <p>This privacy-policy website is static. Its page code uses no JavaScript, sets no cookies, and includes no trackers, analytics, forms, external fonts, or externally hosted assets. GitHub Pages and GitHub Issues may process normal connection, account, or request data under GitHub's own terms when a person visits the site or follows the contact link.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="retention" aria-labelledby="retention-title">
+        <h2 id="retention-title">8. Local retention, sign-out, and deletion</h2>
+        <p>Local data remains in Chrome extension storage until it is replaced during normal operation, removed through sign-out, cleared through Chrome, or removed when the extension is uninstalled.</p>
+        <p>When the user signs out, the extension:</p>
+        <ul>
+          <li>removes the locally stored refresh token and access token;</li>
+          <li>removes the local Chrome bookmark projections for selected managed workspaces on a best-effort basis;</li>
+          <li>clears cached account, organization, workspace, selection, mapping, cursor, synchronization, and recovery state; and</li>
+          <li>preserves user settings, including the configured backend URL and generated client/device identifier.</li>
+        </ul>
+        <p>The extension may record a new local diagnostic entry confirming the sign-out. It also attempts to notify the configured backend that the session is ending, but sign-out does <strong>not</strong> claim to delete the user's backend account, server-side bookmarks, workspaces, server logs, or backups.</p>
+        <p>Uninstalling the extension or clearing its data through Chrome removes the extension's local Chrome storage according to Chrome's behavior. Managed bookmark content that exists in Chrome should be reviewed separately by the user; browser bookmark data and extension storage are different stores.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="backend-retention" aria-labelledby="backend-retention-title">
+        <h2 id="backend-retention-title">9. Backend retention and deletion</h2>
+        <p>Backend data retention and deletion are controlled by the operator of the configured URLises server. Requests to access, correct, export, or delete server-side account or workspace data must be directed to that operator. The extension maintainers cannot fulfill deletion requests for a server they do not operate.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="security" aria-labelledby="security-title">
+        <h2 id="security-title">10. Security and user responsibilities</h2>
+        <p>URLises limits its client behavior to the functions described in this policy, but no extension, device, network, or server can be guaranteed secure. URLises does not claim end-to-end encryption, encryption at rest, anonymity, or any absolute security guarantee.</p>
+        <p>Users and server operators should:</p>
+        <ul>
+          <li>use HTTPS/WSS for non-local servers and verify the configured backend URL before signing in;</li>
+          <li>use a trusted Chrome profile and device protected by appropriate operating-system and account controls;</li>
+          <li>restrict access to the backend, its database, logs, and backups;</li>
+          <li>apply server and browser security updates;</li>
+          <li>grant workspace access and roles carefully; and</li>
+          <li>avoid placing secrets in bookmark titles, folder names, URLs, diagnostics, or public support issues.</li>
+        </ul>
+        <p class="callout"><strong>Only connect to a backend you trust.</strong> A malicious or compromised configured backend can receive submitted credentials and synchronized workspace data.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="children" aria-labelledby="children-title">
+        <h2 id="children-title">11. Children</h2>
+        <p>URLises is a team-workspace synchronization tool and is not designed or directed specifically to children. A parent, guardian, school, or organization that permits a minor to use URLises is responsible for the account, workspace content, configured server, and any permissions or notices required for that use. Concerns about a minor's server-side data should be directed first to the configured server operator.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="international" aria-labelledby="international-title">
+        <h2 id="international-title">12. International and self-hosted deployments</h2>
+        <p>URLises can connect to a server selected by the user, including a self-hosted server. Data may therefore be processed in any country or region where that server, its logs, or its backups are located. The extension maintainers do not choose those locations for independently operated servers. The server operator and user are responsible for evaluating hosting location, cross-border processing, access, retention, and applicable requirements.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="changes" aria-labelledby="changes-title">
+        <h2 id="changes-title">13. Policy changes</h2>
+        <p>This policy may change when the extension's behavior, permissions, or data practices change. The revised policy will be posted at the public policy URL with an updated effective or last-updated date. Earlier versions remain available through this repository's Git history after publication.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">14. Contact</h2>
+        <p>Questions or concerns about this policy or the extension's client-side behavior can be submitted through the <a href="https://github.com/desatatufuria/urlises-privacy/issues">URLises privacy repository issue tracker</a>.</p>
+        <p class="callout"><strong>The issue tracker is public.</strong> Do not include passwords, authentication tokens, private bookmark URLs, personal data, diagnostics containing sensitive details, or other secrets. For server-side account or data requests, contact the operator of the configured URLises backend.</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>URLises Privacy Policy · Last updated August 17, 2026</p>
+      <p><a href="PRIVACY.md">Readable policy source</a> · <a href="README.md">Repository guide</a></p>
+    </div>
+  </footer>
+</body>
+</html>
